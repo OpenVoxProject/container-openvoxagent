@@ -20,10 +20,10 @@
           #\s*renovate:\s*(?:datasource=deb\s+)?depName=(?<depName>openvox-agent)\s+openVoxRelease=(?<openVoxRelease>\d+)\s*\n\s*(?:ARG\s+OPENVOXAGENT_VERSION=|agent_version:\s*")(?<currentValue>\d+\.\d+\.\d+-\d+\+ubuntu26\.04)
       registryUrlTemplate: 'https://apt.voxpupuli.org?suite=ubuntu26.04&components=openvox{{openVoxRelease}}&binaryArch=amd64'
 .github/workflows/ci.yml:
-  build_job_name: 'Build ${{ matrix.platform }} CI container'
+  build_job_name: 'Build OpenVox agent ${{ matrix.agent_semver }} (${{ matrix.platform }}) CI container'
 .github/workflows/security_scanning.yml:
-  scan_job_name: 'Scan ${{ matrix.platform }} container'
-  sarif_category: 'grype-${{ matrix.platform }}'
+  scan_job_name: 'Scan OpenVox agent ${{ matrix.agent_semver }} (${{ matrix.platform }}) container'
+  sarif_category: 'grype-${{ matrix.release }}-${{ matrix.platform }}'
 .github/workflows/build_container.yml:
   publish_tag_patterns:
     - 'v*'
@@ -46,7 +46,7 @@
           ghcr.io/openvoxproject/openvoxagent:${{ matrix.release }}-${{ github.sha }}-arm64
           ghcr.io/openvoxproject/openvoxagent:${{ matrix.release }}-${{ github.sha }}-amd64
     - name: Update floating multi-architecture tags
-      if: "github.ref == 'refs/heads/main'"
+      if: "github.ref == 'refs/heads/main' && matrix.release == '9'"
       commands:
         - >-
           docker buildx imagetools create

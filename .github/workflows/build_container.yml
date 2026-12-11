@@ -107,7 +107,7 @@ jobs:
           docker buildx imagetools create -t ghcr.io/openvoxproject/openvoxagent:${{ matrix.agent_semver }}-${{ github.ref_name }} -t ghcr.io/openvoxproject/openvoxagent:${{ matrix.agent_semver }} -t ghcr.io/openvoxproject/openvoxagent:${{ matrix.release }} -t docker.io/voxpupuli/openvoxagent:${{ matrix.agent_semver }}-${{ github.ref_name }} -t docker.io/voxpupuli/openvoxagent:${{ matrix.agent_semver }} -t docker.io/voxpupuli/openvoxagent:${{ matrix.release }} ghcr.io/openvoxproject/openvoxagent:${{ matrix.release }}-${{ github.sha }}-arm64 ghcr.io/openvoxproject/openvoxagent:${{ matrix.release }}-${{ github.sha }}-amd64
 
       - name: Update floating multi-architecture tags
-        if: github.ref == 'refs/heads/main'
+        if: github.ref == 'refs/heads/main' && matrix.release == '9'
         run: |
           docker buildx imagetools create -t ghcr.io/openvoxproject/openvoxagent:latest -t docker.io/voxpupuli/openvoxagent:latest ghcr.io/openvoxproject/openvoxagent:${{ matrix.release }}-${{ github.sha }}-arm64 ghcr.io/openvoxproject/openvoxagent:${{ matrix.release }}-${{ github.sha }}-amd64
 
