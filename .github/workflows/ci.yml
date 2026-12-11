@@ -39,7 +39,7 @@ jobs:
         run: echo "build-matrix=$(bash matrix.sh build)" >> "$GITHUB_OUTPUT"
 
   build-container:
-    name: Build ${{ matrix.platform }} CI container
+    name: Build OpenVox agent ${{ matrix.agent_semver }} (${{ matrix.platform }}) CI container
     runs-on: ${{ matrix.runner }}
     needs:
       - setup-matrix
